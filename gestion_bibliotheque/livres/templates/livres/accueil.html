@@ -1,0 +1,114 @@
+{% extends 'livres/base.html' %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">📚 Tableau de Bord - Bibliothèque</h1>
+
+    <!-- BOUTONS DE NAVIGATION -->
+    <div class="row mb-4">
+        <div class="col">
+            <a href="{% url 'liste_livres' %}" class="btn btn-primary btn-lg me-2">
+                📖 Voir tous les livres
+            </a>
+            <a href="{% url 'liste_emprunts' %}" class="btn btn-info btn-lg me-2">
+                🔄 Voir les emprunts en cours
+            </a>
+            <a href="{% url 'ajouter_emprunt' %}" class="btn btn-success btn-lg">
+                ➕ Nouvel emprunt
+            </a>
+        </div>
+    </div>
+
+   <!-- STATISTIQUES -->
+<div class="row mb-4">
+    <!-- Livres disponibles (en ROUGE comme demandé) -->
+    <div class="col-md-6">
+        <div class="card text-white bg-danger mb-3">
+            <div class="card-body text-center">
+                <h2 class="card-title display-1">{{ livres_disponibles }}</h2>
+                <p class="card-text h4">Livres disponibles</p>  <!-- CHANGÉ ICI -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Auteur le plus publié -->
+    <div class="col-md-6">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body text-center">
+                {% if auteur_top %}
+                    <h2 class="card-title">{{ auteur_top.auteur }}</h2>
+                    <p class="card-text h4">{{ auteur_top.nb_livres }} livre(s) publié(s)</p>
+                {% else %}
+                    <p class="card-text h4">Aucun auteur trouvé</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- DERNIERS EMPRUNTS -->
+    <div class="card">
+        <div class="card-header bg-warning">
+            <h4 class="mb-0">🕒 Derniers emprunts</h4>
+        </div>
+        <div class="card-body">
+            {% if derniers_emprunts %}
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Titre du livre</th>
+                            <th>Auteur</th>
+                            <th>Date d'emprunt</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for emprunt in derniers_emprunts %}
+                        <tr>
+                            <td>{{ emprunt.livre.titre }}</td>
+                            <td>{{ emprunt.livre.auteur }}</td>
+                            <td>{{ emprunt.date_emprunt|date:"d/m/Y" }}</td>
+                            <td>
+                                <a href="{% url 'retour_emprunt' emprunt.id %}" class="btn btn-sm btn-warning">
+                                    Retourner
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="text-center">Aucun emprunt en cours</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- LIENS RAPIDES -->
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">📖 Gestion des livres</h5>
+                    <a href="{% url 'liste_livres' %}" class="btn btn-outline-primary">Voir les livres</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">🔄 Gestion des emprunts</h5>
+                    <a href="{% url 'liste_emprunts' %}" class="btn btn-outline-info">Voir les emprunts</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">➕ Nouvel emprunt</h5>
+                    <a href="{% url 'ajouter_emprunt' %}" class="btn btn-outline-success">Emprunter un livre</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

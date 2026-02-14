@@ -1,0 +1,21 @@
+{% extends 'livres/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-warning">
+                <h4>Confirmation de retour</h4>
+            </div>
+            <div class="card-body">
+                <p>Êtes-vous sûr de vouloir retourner le livre <strong>"{{ emprunt.livre.titre }}"</strong> ?</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-warning">Confirmer le retour</button>
+                    <a href="{% url 'liste_emprunts' %}" class="btn btn-secondary">Annuler</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

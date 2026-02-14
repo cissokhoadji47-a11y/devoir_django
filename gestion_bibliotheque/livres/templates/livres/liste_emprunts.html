@@ -1,0 +1,76 @@
+{% extends 'livres/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between mb-4">
+    <h1>Liste des Emprunts</h1>
+    <a href="{% url 'ajouter_emprunt' %}" class="btn btn-success">Nouvel emprunt</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Livre</th>
+                    <th>Auteur</th>
+                    <th>Date d'emprunt</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emprunt in emprunts %}
+                <tr>
+                    <td>{{ emprunt.livre.titre }}</td>
+                    <td>{{ emprunt.livre.auteur }}</td>
+                    <td>{{ emprunt.date_emprunt }}</td>
+                    <td>
+                        <a href="{% url 'retour_emprunt' emprunt.id %}" class="btn btn-sm btn-warning">
+                            Retour
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center">Aucun emprunt en cours</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- PAGINATION OBLIGATOIRE -->
+        {% if emprunts.has_other_pages %}
+        <nav>
+            <ul class="pagination justify-content-center">
+                {% if emprunts.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page=1">Première</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ emprunts.previous_page_number }}">Précédent</a>
+                </li>
+                {% endif %}
+
+                <li class="page-item active">
+                    <span class="page-link">
+                        Page {{ emprunts.number }} sur {{ emprunts.paginator.num_pages }}
+                    </span>
+                </li>
+
+                {% if emprunts.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ emprunts.next_page_number }}">Suivant</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ emprunts.paginator.num_pages }}">Dernière</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+        
+        <p class="text-muted">
+            Affichage de {{ emprunts.start_index }} à {{ emprunts.end_index }} sur {{ emprunts.paginator.count }} emprunts
+        </p>
+    </div>
+</div>
+{% endblock %}
